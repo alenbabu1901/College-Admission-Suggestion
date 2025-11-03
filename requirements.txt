@@ -1,0 +1,15 @@
+# Web Framework
+Flask>=2.0.0
+
+# Machine Learning Libraries
+scikit-learn>=1.0.0
+numpy>=1.21.0
+
+# GUI and Image Processing
+Pillow>=8.0.0
+
+# Note: The following are built-in Python modules and don't need to be installed:
+# - tkinter (GUI toolkit - comes with Python)
+# - sqlite3 (database - built into Python)
+# - csv (CSV file handling - built into Python)
+# - subprocess (process management - built into Python)

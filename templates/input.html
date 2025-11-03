@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            background: red url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y29sbGVnZXxlbnwwfHwwfHx8MA%3D%3D&fm=jpg&q=60&w=3000") no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        .white-box {
+            padding: 0 20px;
+            max-width: 100%;
+        }
+        .heading {
+            text-align: center;
+            color: white;
+            margin: 1.5rem auto 1rem auto;
+            padding: 0.5rem 0.75rem;
+            font-size: clamp(14px, 2.5vw, 18px);
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            display: block;
+            line-height: 1.2;
+            width: fit-content;
+        }
+        .quest {
+            height: clamp(45px, 6vh, 60px);
+            width: min(90%, 320px);
+            border: none;
+            padding: 0 20px;
+            border-width: 2px;
+            margin: clamp(20px, 4vh, 35px) auto;
+            background-color: rgb(230, 230, 230);
+            border-radius: 10px;
+            display: block;
+            text-align: center;
+            font-size: clamp(14px, 2vw, 16px);
+        }
+        ::placeholder {
+            color: #999;
+        }
+        .details-box {
+            background-color: rgb(46, 45, 45);
+            min-height: 400px;
+            height: auto;
+            border-radius: 20px;
+            width: min(90%, 500px);
+            margin: clamp(20px, 5vh, 50px) auto;
+            padding: clamp(20px, 4vh, 40px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .head {
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            font-size: clamp(20px, 4vw, 28px);
+            margin-bottom: clamp(15px, 3vh, 20px);
+        }
+        .main-title {
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            font-size: clamp(24px, 5vw, 36px);
+            margin: 0 auto clamp(20px, 4vh, 30px) auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: clamp(15px, 3vh, 20px) clamp(20px, 4vw, 30px);
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            max-width: 90%;
+            word-wrap: break-word;
+            display: block;
+            width: fit-content;
+        }
+        .btn {
+            color: white;
+            background-color: rgb(38, 125, 224);
+            border-radius: 12px;
+            margin: clamp(15px, 3vh, 20px) auto;
+            padding: clamp(10px, 2vh, 12px) clamp(20px, 4vw, 30px);
+            font-size: clamp(14px, 2.5vw, 16px);
+            font-weight: bold;
+            display: block;
+            width: fit-content;
+            min-width: 120px;
+        }
+        
+        /* Media queries for different screen sizes */
+        @media (max-width: 768px) {
+            .white-box {
+                padding: 0 10px;
+            }
+            .details-box {
+                padding: 20px 15px;
+                width: 95%;
+            }
+            .quest {
+                width: 95%;
+                margin: 15px auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .main-title {
+                font-size: 20px;
+                padding: 15px;
+            }
+            .head {
+                font-size: 18px;
+            }
+        }
+
+    </style>
+    <script>
+        function getinputs() {
+            var rank = document.getElementById('keam-rank').value;
+            var course = document.getElementById('course').value;
+            var location = document.getElementById('location').value;
+            window.location.href = "/templates/output.html";
+        }
+    </script>
+</head>
+<body>
+    <div class="d-flex flex-column justify-content-center align-items-center" style="min-height: 100vh; text-align: center;">
+        <div class="white-box" style="display: flex; flex-direction: column; align-items: center;">
+            <!-- <h2 class="head">Project</h2> -->
+            <h3 class="main-title">College Admission Suggestion System</h3>
+            <div class="details-box">
+
+                <h2 class="heading">
+                    We will help you find your desired college
+                </h2>
+
+                <form action="{{ url_for('process') }}" method="POST" style="display: flex; flex-direction: column; align-items: center;">
+                   
+                    <input type="text" class="quest" placeholder="KEAM Rank" name="keam-rank" required>
+                    <select class="quest" name="course" required>
+                        <option value="" selected disabled>Select Course</option>
+                        <option value="AE">AE</option>
+                        <option value="AIDS">AIDS</option>
+                        <option value="CE">CE</option>
+                        <option value="CHE">CHE</option>
+                        <option value="CSE">CSE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EEE">EEE</option>
+                        <option value="IT">IT</option>
+                        <option value="ME">ME</option>
+                    </select>
+
+                    <select class="quest" name="location" required>
+                        <option value="" selected disabled>Select District</option>
+                        <option value="All Kerala">All Kerala</option>
+                        <option value="Alappuzha">Alappuzha</option>
+                        <option value="Ernakulam">Ernakulam</option>
+                        <option value="Idukki">Idukki</option>
+                        <option value="Kannur">Kannur</option>
+                        <option value="Kasaragod">Kasaragod</option>
+                        <option value="Kollam">Kollam</option>
+                        <option value="Kottayam">Kottayam</option>
+                        <option value="Kozhikode">Kozhikode</option>
+                        <option value="Malappuram">Malappuram</option>
+                        <option value="Palakkad">Palakkad</option>
+                        <option value="Pathanamthitta">Pathanamthitta</option>
+                        <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                        <option value="Thrissur">Thrissur</option>
+                        <option value="Wayanad">Wayanad</option>
+                    </select>
+                    <button type="submit" onclick="getinputs()"  class="btn">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
